@@ -2,7 +2,7 @@
 
 Retrospring is a standard OAuth V2 provider with four possible scopes with the Sleipnir (Version 1) as of 2015/07/07
 
-The API in it's entirety is documented at [https://github.com/Retrospring/api-docs](Retrospring/api-docs).
+The API in it's entirety is documented at [Retrospring/api-docs](https://github.com/Retrospring/api-docs).
 
 List of API examples:
 
