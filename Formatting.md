@@ -1,4 +1,4 @@
-We use a customized version of markdown for standard formatting. 
+We use a customized version of [markdown](http://daringfireball.net/projects/markdown/syntax) for standard formatting. 
 
 `*italic*` or `_italic_`, `**bold**` or `__bold__`, and `~~strikethrough~~`.
 
