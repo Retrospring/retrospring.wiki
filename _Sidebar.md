@@ -1,10 +1,11 @@
 # Retrospring
 **Setup**  
-› [Requirements](Setup#requirements)  
-› [Production](Setup#installation-production)
+› [Requirements](/Retrospring/retrospring/wiki/Setup#requirements)  
+› [Production](/Retrospring/retrospring/wiki/Setup#installation-production)
 
 **Usage**  
-› [Rake Tasks](Rake)
+› [Rake Tasks](/Retrospring/retrospring/wiki/Rake)
 
 **Features**  
-› [API](API)
+› [API](/Retrospring/retrospring/wiki/API)  
+› [Formatting](/Retrospring/retrospring/wiki/Formatting)
