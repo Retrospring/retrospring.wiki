@@ -94,3 +94,16 @@ for the configuration we use on Retrospring.
     $ bundle exec rails server
 
 Now, create an account on your justask installation.
+
+To make yourself an admin, just execute:
+
+    $ bundle exec rake 'justask:admin[your_username]' RAILS_ENV=production
+
+_You can find more rake tasks to use [here](https://github.com/Retrospring/retrospring/wiki/Rake)!_
+
+#### Updating Submodules
+
+If you already have an existing copy of justask, you can initialize and update the submodules with;
+
+    $ git submodule init
+    $ git submodule update
