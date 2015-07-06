@@ -6,5 +6,5 @@
 **Usage**  
 › [Rake Tasks](Rake)
 
-**Features**
+**Features**  
 › [API](API)
