@@ -98,7 +98,7 @@ If a reported user/user who reported deletes himself, the moderation panel is br
 
     $ bundle exec rake justask:fix_reports
 
-**Database**
+**Database**  
 This should fix anything database-related that comes up.
 
     $ bundle exec rake justask:fix_db
