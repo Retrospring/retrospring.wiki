@@ -1,6 +1,6 @@
 We use a customized version of markdown for standard formatting. 
 
-`*italic*` or `_italic_`, `**bold**` or `__bold__`, and `~~strikethrough~~`
+`*italic*` or `_italic_`, `**bold**` or `__bold__`, and `~~strikethrough~~`.
 
 You can link to other profiles by using the format `@screen_name`.
 
