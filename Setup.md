@@ -4,16 +4,42 @@ This page will cover general setup steps for your own local/production running R
 
 ## Requirements
 
-- UNIX-like system (Linux, FreeBSD, ...)
-- Ruby 2.0.0+
-- Bundler
-- PostgreSQL
-- Redis (for Sidekiq)
-- ImageMagick (for image processing)
+* UNIX-like system (Linux, FreeBSD, ...)
+* Ruby 2.7.0+
+* Node 12+
+* Bundler
+* PostgreSQL
+* Redis (for Sidekiq)
+* ImageMagick (for image processing)
 
-## Installation (production)
+## Installation
 
-We've installed justask on FreeBSD 10 using rvm.  What we also did was
+### Development
+
+#### Docker
+
+* Install [Docker](https://docs.docker.com/get-docker/) for your platform of choice
+* Follow the steps outlined in [Setup/General](#general)
+  * Configure your database using the environment variables given in `docker-compose.yml`
+* Build the Docker image for Retrospring and start up the required containers  
+  `docker-compose up -d --build`
+
+Retrospring should be running on `localhost:3000`. You can access the container running the application using `docker-compose exec web bash`, this is where you need to run `bundle exec rails *` commands or interact with Rails from the command line in general
+
+**Note:** If you are running Docker on WSL make sure you also clone Retrospring into a WSL mount to fully utilize the performance benefits of the subsystem
+
+#### Mac OS
+
+* Install [Homebrew](https://brew.sh)
+* Run `brew bundle` in this project's directory to install all dependencies.
+* Install `yarn` using `npm`: `npm install yarn`
+* Run `yarn`
+
+If you do not wish to install Node or wish to install it by means other than Homebrew, use `HOMEBREW_BUNDLE_BREW_SKIP=node brew bundle`
+
+### Production
+
+We've installed Retrospring on FreeBSD 10 using rvm.  What we also did was
 creating a new, seperate user just for justask to run in.  On FreeBSD, this
 is done with:
 
@@ -39,71 +65,102 @@ Try connecting to the database:
 
     $ psql -U justask -d justask_production
 
-### nginx
+### Web Server
+
+You'll need a web server that acts as a reverse proxy to Retrospring.
+
+#### Nginx
 
 See [docs/nginx.conf](https://github.com/Retrospring/retrospring/blob/master/docs/nginx.conf)
 for the configuration we use on Retrospring.
 
-### justask
+## Setup
 
-#### Clone the Source
+### General
 
-    $ git clone --recursive https://github.com/Retrospring/retrospring.git retrospring
+* Clone the repository  
+  `git clone https://github.com/Retrospring/retrospring.git`
+* Configure Retrospring  
+  * Copy `config/justask.yml.example` to `config/justask.yml` and edit its contents
+  * Copy `config/database.yml.example` to `config/database.yml` and edit its contents
 
-#### Configure It
+### Development
 
-    # Change into the project directory
-    $ cd retrospring
+#### Install Dependencies
 
-    # Copy the example config
-    $ cp config/justask.yml.example config/justask.yml
+```
+// Ruby
+$ bundle install --without production mysql
 
-    # Edit the configuration file
-    $ vi config/justask.yml
-
-#### Database Configuration
-
-    $ cp config/database.yml.postgres config/database.yml
-    $ vi config/database.yml
-
-    # Make database.yml readable only for you
-    chmod o-rwx config/database.yml
-
-#### Install Gems
-
-    # Deployment:
-    $ bundle install --deployment --without development test mysql
-
-    # Development:
-    $ bundle install --without production mysql
+// Node
+$ yarn install
+```
 
 #### Initialize Database
 
-    $ bundle exec rake db:migrate RAILS_ENV=production
+```
+$ bundle exec rake db:migrate RAILS_ENV=development
+```
 
-#### Compile Assets
+#### Run Application
 
-    $ bundle exec rake assets:precompile RAILS_ENV=production
+```
+$ bundle exec rails server
+```
 
-#### Run the server
+### Production
 
-    # Production mode:
-    $ foreman start
+#### Install Dependencies
 
-    # Development mode:
-    $ bundle exec rails server
+```
+// Ruby
+$ bundle install --deployment --without development test mysql
 
-Now, create an account on your justask installation.
+// Node
+$ yarn install --frozen-lockfile
+```
 
-To make yourself an admin, just execute:
+#### Initialize Database
 
-    $ bundle exec rake 'justask:admin[your_username]' RAILS_ENV=production
+```
+$ bundle exec rake db:migrate RAILS_ENV=production
+```
+
+#### Precompile Assets
+
+```
+$ bundle exec rake assets:precompile RAILS_ENV=production
+```
+
+#### Run Application
+
+```
+$ foreman start
+```
+
+## First Steps
+
+Now visit your newly created instance at localhost:3000 or the configured hostname and register a new account.
+
+### Administrator
+
+To give yourself administrator permissions there's two supported ways:
+
+**Rake**
+
+```
+$ bundle exec rake 'justask:admin[your_username]' RAILS_ENV=...
+```
+
+`your_username` being your username and `RAILS_ENV` being set to either `development` or `production`
 
 _You can find more rake tasks to use [here](https://github.com/Retrospring/retrospring/wiki/Rake)!_
 
-#### Updating Submodules
+**Rails Console**
 
-If you already have an existing copy of justask, you can initialize and update the submodules with;
-
-    $ git submodule init
-    $ git submodule update
+```
+$ bundle exec rails c RAILS_ENV=...
+> @user = User.first
+> @user.add_role :administrator
+> @user.save!
+```
