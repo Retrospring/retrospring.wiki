@@ -33,7 +33,7 @@ Retrospring should be running on `localhost:3000`. You can access the container 
 * Install [Homebrew](https://brew.sh)
 * Run `brew bundle` in this project's directory to install all dependencies.
 * Install `yarn` using `npm`: `npm install yarn`
-* Follow the steps outlined in [Setup](#setup)
+* Follow the steps outlined in [Setup](#setup-1)
 
 If you do not wish to install Node or wish to install it by means other than Homebrew, use `HOMEBREW_BUNDLE_BREW_SKIP=node brew bundle`
 
