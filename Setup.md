@@ -45,7 +45,7 @@ is done with:
 
     # pw user add justask
 
-### Database
+#### Database
 
 At Retrospring, we were using PostgreSQL as the database backend.  The
 software might work on MySQL too, but that was not tested.
@@ -54,7 +54,7 @@ Installation from Ports (using `portmaster`):
 
     # portmaster databases/postgresql93-server
 
-#### PostgreSQL
+##### PostgreSQL
 
     $ sudo -u postgres psql -d template1
     template1=# CREATE USER justask CREATEDB;
@@ -65,11 +65,11 @@ Try connecting to the database:
 
     $ psql -U justask -d justask_production
 
-### Web Server
+#### Web Server
 
 You'll need a web server that acts as a reverse proxy to Retrospring.
 
-#### Nginx
+##### Nginx
 
 See [docs/nginx.conf](https://github.com/Retrospring/retrospring/blob/master/docs/nginx.conf)
 for the configuration we use on Retrospring.
