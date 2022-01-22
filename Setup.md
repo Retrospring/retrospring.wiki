@@ -96,6 +96,12 @@ $ bundle install --without production mysql
 $ yarn install
 ```
 
+#### Export language files
+
+```
+$ bundle exec rails i18n:js:export
+```
+
 #### Initialize Database
 
 ```
@@ -118,6 +124,12 @@ $ bundle install --deployment --without development test mysql
 
 // Node
 $ yarn install --frozen-lockfile
+```
+
+#### Export language files
+
+```
+$ bundle exec rails i18n:js:export
 ```
 
 #### Initialize Database
