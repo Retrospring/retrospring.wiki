@@ -9,5 +9,4 @@
 › [Rake Tasks](/Retrospring/retrospring/wiki/Rake)
 
 **Features**  
-› [API](/Retrospring/retrospring/wiki/API)  
 › [Formatting](/Retrospring/retrospring/wiki/Formatting)
