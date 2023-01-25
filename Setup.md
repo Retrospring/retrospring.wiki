@@ -99,7 +99,7 @@ $ yarn install
 #### Export language files
 
 ```
-$ bundle exec rails i18n:js:export
+$ bundle exec i18n export
 ```
 
 #### Initialize Database
@@ -129,7 +129,7 @@ $ yarn install --frozen-lockfile
 #### Export language files
 
 ```
-$ bundle exec rails i18n:js:export
+$ bundle exec i18n export
 ```
 
 #### Initialize Database
