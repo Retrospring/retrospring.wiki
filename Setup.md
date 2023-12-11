@@ -108,6 +108,13 @@ $ bundle exec i18n export
 $ bundle exec rake db:prepare RAILS_ENV=development
 ```
 
+#### Compile Assets
+
+```
+$ yarn run build
+$ yarn run build:css
+```
+
 #### Run Application
 
 ```
