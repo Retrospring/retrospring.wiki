@@ -221,11 +221,15 @@ RAILS_ENV=production bundle exec i18n export
 
 ##### Initialize the database
 
+This command creates the database schema:
+
 ```shell
 RAILS_ENV=production bundle exec rake db:migrate
 ```
 
 ##### Precompile assets
+
+This command compiles all JavaScript/Stylesheet assets:
 
 ```shell
 RAILS_ENV=production bundle exec rake assets:precompile
