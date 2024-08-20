@@ -2,7 +2,7 @@
 **Setup**  
 * [Setting up from source](/Retrospring/retrospring/wiki/Setting-up-from-source)
 * [Setting up via Docker](/Retrospring/retrospring/wiki/Setting-up-via-Docker)
-* [First Steps](/Retrospring/retrospring/wiki/Setup#first-steps)
+* [First Steps](/Retrospring/retrospring/wiki/First-Steps)
 
 **Usage**  
 * [Rake Tasks](/Retrospring/retrospring/wiki/Rake)
