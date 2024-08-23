@@ -1,4 +1,5 @@
-# Setup
+> [!WARNING]
+> This guide is outdated, please read the new documentation on self-hosting Retrospring [here](https://github.com/Retrospring/retrospring/wiki/Setting-up-from-source)!
 
 This page will cover general setup steps for your own local/production running Retrospring instance!
 
