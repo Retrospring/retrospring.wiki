@@ -11,10 +11,10 @@ This page details the steps required to set up a production environment from sou
 
 ### System repositories
 
-Make sure curl, wget, gnupg, apt-transport-https, lsb-release, ca-certificates and libyaml-dev libreadline-dev libssl-dev libjemalloc-dev are installed first:
+Make sure curl, wget, gnupg, apt-transport-https, lsb-release and ca-certificates are installed first:
 
 ```shell
-apt install -y curl wget gnupg apt-transport-https lsb-release ca-certificates libyaml-dev libreadline-dev libssl-dev libjemalloc-dev
+apt install -y curl wget gnupg apt-transport-https lsb-release ca-certificates
 ```
 
 #### Node.js
@@ -27,7 +27,7 @@ echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.co
 ### System packages
 
 ```shell
-apt-get install -y --no-install-recommends build-essential libpq-dev postgresql-client libxml2-dev libxslt1-dev libmagickwand-dev imagemagick libidn11-dev libicu-dev libjemalloc-dev nodejs yarn
+apt-get install -y --no-install-recommends build-essential libpq-dev postgresql-client libxml2-dev libxslt1-dev libmagickwand-dev imagemagick libidn11-dev libicu-dev libjemalloc-dev nodejs yarn libyaml-dev libreadline-dev libssl-dev libjemalloc-dev
 ```
 
 ### Installing Ruby
