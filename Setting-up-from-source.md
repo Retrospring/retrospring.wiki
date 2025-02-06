@@ -11,10 +11,10 @@ This page details the steps required to set up a production environment from sou
 
 ### System repositories
 
-Make sure curl, wget, gnupg, apt-transport-https, lsb-release and ca-certificates are installed first:
+Make sure curl, wget, gnupg, apt-transport-https, lsb-release, ca-certificates and libyaml-dev libreadline-dev libssl-dev libjemalloc-dev are installed first:
 
 ```shell
-apt install -y curl wget gnupg apt-transport-https lsb-release ca-certificates
+apt install -y curl wget gnupg apt-transport-https lsb-release ca-certificates libyaml-dev libreadline-dev libssl-dev libjemalloc-dev
 ```
 
 #### Node.js
