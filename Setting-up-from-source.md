@@ -42,6 +42,7 @@ We will use rbenv to manage Ruby versions as it simplifies obtaining the correct
 
 ```shell
 adduser --disabled-login retrospring
+usermod -s /bin/bash retrospring
 ```
 
 We can then switch to the user:
