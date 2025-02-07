@@ -214,7 +214,7 @@ Additionally, you can configure the Action Mailer delivery method using `SMTP_DE
 This command creates a secret key used for encryption/hashing across the application:
 
 ```shell
-RAILS_ENV=production bundle exec rails credentials:edit
+RAILS_ENV=production EDITOR="nano" bundle exec rails credentials:edit
 ```
 
 > [!NOTE]
