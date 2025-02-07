@@ -255,7 +255,50 @@ foreman start
 
 ##### As systemd services
 
-**TODO: Provide example systemd service files**
+Create a new service file:
+```shell
+nano /etc/systemd/system/retrospring.service
+```
+
+Example:
+```shell
+# /etc/systemd/system/retrospring.service
+[Unit]
+Description=RetroSpring Service
+After=network.target
+Requires=network.target
+
+[Service]
+Type=simple
+User=retrospring
+Group=retrospring
+WorkingDirectory=/home/retrospring/retrospring
+ExecStart=/usr/bin/env bash -lc 'export RBENV_ROOT="$HOME/.rbenv"; export PATH="$RBENV_ROOT/bin:$RBENV_ROOT/shims:$PATH"; eval "$(rbenv init -)"; cd /home/retrospring/retrospring && foreman start'
+Restart=on-failure
+RestartSec=5s
+
+# Security hardening
+PrivateTmp=true
+ProtectSystem=full
+NoNewPrivileges=true
+PrivateDevices=true
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Restart the daemons and enable the service:
+```shell
+systemctl daemon-reload
+systemctl enable retrospring
+systemctl start retrospring
+```
+
+Check status with:
+```shellsystemctl status retrospring
+journalctl -u retrospring -f
+```
+
 
 ----
 
