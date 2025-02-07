@@ -27,7 +27,11 @@ echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.co
 ### System packages
 
 ```shell
-apt-get install -y --no-install-recommends build-essential libpq-dev postgresql-client libxml2-dev libxslt1-dev libmagickwand-dev imagemagick libidn11-dev libicu-dev libjemalloc-dev nodejs yarn libyaml-dev libreadline-dev libssl-dev libjemalloc-dev
+apt-get install -y --no-install-recommends build-essential libpq-dev postgresql-client libxml2-dev libxslt1-dev libmagickwand-dev imagemagick libidn11-dev libicu-dev libjemalloc-dev nodejs npm libyaml-dev libreadline-dev libssl-dev libjemalloc-dev
+```
+
+```shell
+npm install -g yarn
 ```
 
 ### Installing Ruby
