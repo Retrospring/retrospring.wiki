@@ -295,7 +295,11 @@ systemctl start retrospring
 ```
 
 Check status with:
-```shellsystemctl status retrospring
+```shell
+systemctl status retrospring
+```
+or:
+```shell
 journalctl -u retrospring -f
 ```
 
