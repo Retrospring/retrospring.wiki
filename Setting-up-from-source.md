@@ -27,12 +27,14 @@ echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.co
 ### System packages
 
 ```shell
-apt-get install -y --no-install-recommends build-essential libpq-dev postgresql-client libxml2-dev libxslt1-dev libmagickwand-dev imagemagick libidn11-dev libicu-dev libjemalloc-dev nodejs npm libyaml-dev libreadline-dev libssl-dev libjemalloc-dev ruby-foreman
+apt-get install -y --no-install-recommends build-essential libpq-dev postgresql-client libxml2-dev libxslt1-dev libmagickwand-dev imagemagick libidn11-dev libicu-dev libjemalloc-dev nodejs npm libyaml-dev libreadline-dev libssl-dev libjemalloc-dev ruby-foreman redis
 ```
 
 ```shell
 npm install -g yarn
 ```
+
+Complete redis installation following step 1 from this [tutorial]https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-redis-on-ubuntu-20-04)
 
 ### Installing Ruby
 
