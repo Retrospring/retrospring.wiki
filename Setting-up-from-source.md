@@ -34,7 +34,7 @@ apt-get install -y --no-install-recommends build-essential libpq-dev postgresql-
 npm install -g yarn
 ```
 
-Complete redis installation following step 1 from this [tutorial]https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-redis-on-ubuntu-20-04)
+Complete redis installation following step 1 from this [tutorial](https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-redis-on-ubuntu-20-04)
 
 ### Installing Ruby
 
