@@ -24,17 +24,17 @@ mkdir -p /etc/apt/keyrings && curl -fsSL https://deb.nodesource.com/gpgkey/nodes
 echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_16.x nodistro main" | tee /etc/apt/sources.list.d/nodesource.list
 ```
 
-### System packages
-
-```shell
-apt-get install -y --no-install-recommends build-essential libpq-dev postgresql-client libxml2-dev libxslt1-dev libmagickwand-dev imagemagick libidn11-dev libicu-dev libjemalloc-dev nodejs npm libyaml-dev libreadline-dev libssl-dev libjemalloc-dev ruby-foreman redis
-```
+Retrospring uses Yarn as a package manager:
 
 ```shell
 npm install -g yarn
 ```
 
-Complete redis installation following step 1 from this [tutorial](https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-redis-on-ubuntu-20-04)
+### System packages
+
+```shell
+apt-get install -y --no-install-recommends build-essential libpq-dev postgresql-client libxml2-dev libxslt1-dev libmagickwand-dev imagemagick libidn11-dev libicu-dev libjemalloc-dev libyaml-dev libreadline-dev libssl-dev libjemalloc-dev
+```
 
 ### Installing Ruby
 
@@ -214,7 +214,7 @@ Additionally, you can configure the Action Mailer delivery method using `SMTP_DE
 This command creates a secret key used for encryption/hashing across the application:
 
 ```shell
-RAILS_ENV=production EDITOR="nano" bundle exec rails credentials:edit
+RAILS_ENV=production bundle exec rails credentials:edit
 ```
 
 > [!NOTE]
@@ -248,62 +248,40 @@ RAILS_ENV=production bundle exec rake assets:precompile
 
 ##### Manually
 
-You can start Retrospring manually using `foreman`:
+You can start Retrospring manually using `foreman`.
 
+If it is not installed yet, install it using Bundler with:
+
+```shell
+gem install foreman
+```
+
+Then just start Retrospring using:
 ```shell
 foreman start
 ```
 
 ##### As systemd services
 
-Create a new service file:
+Copy the example Retrospring service files from the repository:
+
 ```shell
-nano /etc/systemd/system/retrospring.service
+cp /home/retrospring/retrospring/docs/systemd/retrospring-*.service /etc/systemd/system/
 ```
 
-Example:
-```shell
-# /etc/systemd/system/retrospring.service
-[Unit]
-Description=RetroSpring Service
-After=network.target
-Requires=network.target
+If you deviated from the defaults at any point, check that the username and paths are correct:
 
-[Service]
-Type=simple
-User=retrospring
-Group=retrospring
-WorkingDirectory=/home/retrospring/retrospring
-ExecStart=/usr/bin/env bash -lc 'export RBENV_ROOT="$HOME/.rbenv"; export PATH="$RBENV_ROOT/bin:$RBENV_ROOT/shims:$PATH"; eval "$(rbenv init -)"; cd /home/retrospring/retrospring && foreman start'
-Restart=on-failure
-RestartSec=5s
-
-# Security hardening
-PrivateTmp=true
-ProtectSystem=full
-NoNewPrivileges=true
-PrivateDevices=true
-
-[Install]
-WantedBy=multi-user.target
+```
+$EDITOR /etc/systemd/system/retrospring-*.service
 ```
 
-Restart the daemons and enable the service:
+Finally, start and enable the new systemd services:
 ```shell
 systemctl daemon-reload
-systemctl enable retrospring
-systemctl start retrospring
+systemctl enable --now retrospring-web retrospring-sidekiq
 ```
 
-Check status with:
-```shell
-systemctl status retrospring
-```
-or:
-```shell
-journalctl -u retrospring -f
-```
-
+They will now automatically start at boot.
 
 ----
 
